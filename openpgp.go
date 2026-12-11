@@ -56,6 +56,7 @@ const (
 	DOAlgDec           uint16 = 0x00C2
 	DOAlgAut           uint16 = 0x00C3
 	DOPWStatus         uint16 = 0x00C4
+	DOResetCode        uint16 = 0x00D3
 	DOKDF              uint16 = 0x00F9
 	DOPublicKeyURL     uint16 = 0x5F50
 	DOCardholderCert   uint16 = 0x7F21

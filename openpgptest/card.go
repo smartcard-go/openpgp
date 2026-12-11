@@ -387,6 +387,9 @@ func (c *Card) handlePutData(tag uint16, data []byte) []byte {
 		if len(data) >= 1 {
 			c.forceSig = data[0] == 0x00
 		}
+	case openpgp.DOResetCode:
+		c.rc = bytes.Clone(data)
+		c.rcRetries = 3
 	case openpgp.DOAlgSig:
 		c.keys[openpgp.SlotSignature].algAttr = bytes.Clone(data)
 	case openpgp.DOAlgDec:

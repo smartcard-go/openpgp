@@ -53,6 +53,16 @@ func TestOpenPGPCLIEndToEndAndCompletions(t *testing.T) {
 	if _, _, err := runOpenPGP(t, "reset", "--force"); err != nil {
 		t.Fatalf("reset: %v", err)
 	}
+	t.Setenv("OPENPGP_RESET_CODE", "87654321")
+	if _, _, err := runOpenPGP(t, "pin", "verify", "user"); err != nil {
+		t.Fatalf("pin verify user: %v", err)
+	}
+	if _, _, err := runOpenPGP(t, "pin", "set-reset-code"); err != nil {
+		t.Fatalf("pin set-reset-code: %v", err)
+	}
+	if _, _, err := runOpenPGP(t, "pin", "force-sig", "on"); err != nil {
+		t.Fatalf("pin force-sig on: %v", err)
+	}
 
 	// Verify dynamic reader and slot completions.
 	compOut, _, err := runOpenPGP(t, "__complete", "--reader", "")
