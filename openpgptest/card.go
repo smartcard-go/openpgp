@@ -52,6 +52,8 @@ type Card struct {
 	cardholderName string
 	publicKeyURL   string
 	keys           map[openpgp.KeySlot]*keyEntry
+	chaining       bool
+	chainCmd       iso7816.Command
 }
 
 // NewCard returns a virtual OpenPGP Smart Card 3.4 with default User PIN
@@ -139,6 +141,7 @@ func (c *Card) Respond(raw []byte) ([]byte, error) {
 		return sw(0x6F00), nil
 	}
 	if cmd.INS == 0xA4 && cmd.P1 == 0x04 {
+		c.chaining = false
 		if bytes.HasPrefix(cmd.Data, openpgp.AIDPrefix) {
 			c.selected = true
 			return sw(0x9000), nil
@@ -148,6 +151,22 @@ func (c *Card) Respond(raw []byte) ([]byte, error) {
 	}
 	if !c.selected {
 		return sw(0x6A82), nil
+	}
+	if c.chaining {
+		c.chainCmd.Data = append(c.chainCmd.Data, cmd.Data...)
+		if cmd.CLA&0x10 != 0 {
+			return sw(0x9000), nil
+		}
+		c.chaining = false
+		cmd = c.chainCmd
+		cmd.CLA &^= 0x10
+		return c.HandleCommand(cmd), nil
+	}
+	if cmd.CLA&0x10 != 0 {
+		c.chaining = true
+		c.chainCmd = cmd
+		c.chainCmd.Data = bytes.Clone(cmd.Data)
+		return sw(0x9000), nil
 	}
 	return c.HandleCommand(cmd), nil
 }
