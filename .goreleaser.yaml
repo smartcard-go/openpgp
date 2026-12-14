@@ -5,7 +5,7 @@ project_name: openpgp
 
 before:
   hooks:
-    - sh -c 'mkdir -p dist/completions && go run ./cmd/openpgp completion bash > dist/completions/openpgp.bash && go run ./cmd/openpgp completion zsh > dist/completions/_openpgp && go run ./cmd/openpgp completion fish > dist/completions/openpgp.fish'
+    - sh -c 'mkdir -p .completions && go run ./cmd/openpgp completion bash > .completions/openpgp.bash && go run ./cmd/openpgp completion zsh > .completions/_openpgp && go run ./cmd/openpgp completion fish > .completions/openpgp.fish'
 
 builds:
   - id: openpgp
@@ -28,7 +28,7 @@ archives:
     files:
       - LICENSE
       - README.md
-      - src: dist/completions/*
+      - src: .completions/*
         dst: completions
         strip_parent: true
     name_template: >-
@@ -65,11 +65,11 @@ nfpms:
       - src: LICENSE
         dst: /usr/share/doc/openpgp/LICENSE
         type: license
-      - src: dist/completions/openpgp.bash
+      - src: .completions/openpgp.bash
         dst: /usr/share/bash-completion/completions/openpgp
-      - src: dist/completions/_openpgp
+      - src: .completions/_openpgp
         dst: /usr/share/zsh/vendor-completions/_openpgp
-      - src: dist/completions/openpgp.fish
+      - src: .completions/openpgp.fish
         dst: /usr/share/fish/vendor_completions.d/openpgp.fish
   - <<: *package
     id: rpm
