@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: openpgp
+
+before:
+  hooks:
+    - sh -c 'mkdir -p dist/completions && go run ./cmd/openpgp completion bash > dist/completions/openpgp.bash && go run ./cmd/openpgp completion zsh > dist/completions/_openpgp && go run ./cmd/openpgp completion fish > dist/completions/openpgp.fish'
+
+builds:
+  - id: openpgp
+    main: ./cmd/openpgp
+    binary: openpgp
+    ldflags:
+      - -s -w
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - arm64
+      - amd64
+
+archives:
+  - formats: [tar.gz]
+    files:
+      - LICENSE
+      - README.md
+      - src: dist/completions/*
+        dst: completions
+        strip_parent: true
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+nfpms:
+  - &package
+    id: deb
+    ids: [openpgp]
+    package_name: openpgp
+    file_name_template: "{{ .PackageName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
+    maintainer: Christopher Lillthors <2980023+christopherL91@users.noreply.github.com>
+    vendor: smartcard-go
+    homepage: https://github.com/smartcard-go/openpgp
+    description: |-
+      Manage OpenPGP Smart Card 3.4 tokens over PC/SC.
+
+      openpgp inspects card state, generates and imports keys, signs,
+      decrypts, and manages PINs on any OpenPGP 3.4 compliant smartcard.
+    license: MIT
+    section: utils
+    formats: [deb]
+    dependencies: [libpcsclite1]
+    recommends: [pcscd]
+    contents:
+      - src: LICENSE
+        dst: /usr/share/doc/openpgp/LICENSE
+        type: license
+      - src: dist/completions/openpgp.bash
+        dst: /usr/share/bash-completion/completions/openpgp
+      - src: dist/completions/_openpgp
+        dst: /usr/share/zsh/vendor-completions/_openpgp
+      - src: dist/completions/openpgp.fish
+        dst: /usr/share/fish/vendor_completions.d/openpgp.fish
+  - <<: *package
+    id: rpm
+    formats: [rpm]
+    dependencies: [pcsc-lite-libs]
+    recommends: [pcsc-lite]
+
+changelog:
+  use: github-native
+
+release:
+  github:
+    owner: smartcard-go
+    name: openpgp
+  footer: >-
+
+    ---
+
+    Released by [GoReleaser](https://github.com/goreleaser/goreleaser).
