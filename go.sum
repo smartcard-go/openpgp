@@ -30,12 +30,12 @@ github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/f
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
 github.com/sagikazarmark/locafero v0.11.0 h1:1iurJgmM9G3PA/I+wWYIOw/5SyBtxapeHDcg+AAIFXc=
 github.com/sagikazarmark/locafero v0.11.0/go.mod h1:nVIGvgyzw595SUSUE6tvCp3YYTeHs15MvlmU87WwIik=
-github.com/smartcard-go/clikit v0.0.0-20261211094228-284ea82229ea h1:Teun/sK+djaWL5N/e/NZtSHb6ASINqYP7C8GstZiaPk=
-github.com/smartcard-go/clikit v0.0.0-20261211094228-284ea82229ea/go.mod h1:1OtyoWjejrDPo4HhIqqr2mPYU7dYXDzVsfyB1EPtgtA=
+github.com/smartcard-go/clikit v0.0.0-20261214100715-a43ac227bb85 h1:UBAWRO/8FIDgZOe0useVGs5gVyV22Ensexw4ptWll/8=
+github.com/smartcard-go/clikit v0.0.0-20261214100715-a43ac227bb85/go.mod h1:1OtyoWjejrDPo4HhIqqr2mPYU7dYXDzVsfyB1EPtgtA=
 github.com/smartcard-go/iso7816 v0.0.4-0.20261210092442-802049ceaf3f h1:5esNKgT8sw9XJTOQlIIC3Amx9MuX7bQO/DpfqoDfnzk=
 github.com/smartcard-go/iso7816 v0.0.4-0.20261210092442-802049ceaf3f/go.mod h1:1fLVnxjbWLQbUddTH3w9KPAM4j/bzXnZltJI2oSmoqI=
-github.com/smartcard-go/pcsc v0.0.3-0.20261210092439-16830a802d00 h1:VOnza4ASpPNfzPrFfrPqSZNX4CZV7+czj3+wrnxiID8=
-github.com/smartcard-go/pcsc v0.0.3-0.20261210092439-16830a802d00/go.mod h1:i0AG/JCec+//8JNkVomdWfhFrgJtgR4eA8pD/dgooo8=
+github.com/smartcard-go/pcsc v0.0.3-0.20261208004627-f2a386742fac h1:6qhXcw1Ti8wWxKfhbMJ2maSrVnjOqWLNXoRwNRmD/Tg=
+github.com/smartcard-go/pcsc v0.0.3-0.20261208004627-f2a386742fac/go.mod h1:tRW6KkclJ7FDI/RWNutaiEO7YtbQJmnTMvhcm9h9f4s=
 github.com/sourcegraph/conc v0.3.1-0.20240121214520-5f936abd7ae8 h1:+jumHNA0Wrelhe64i8F6HNlS8pkoyMv5sreGx2Ry5Rw=
 github.com/sourcegraph/conc v0.3.1-0.20240121214520-5f936abd7ae8/go.mod h1:3n1Cwaq1E1/1lhQhtRK2ts/ZwZEhjcQeJQ1RuC6Q/8U=
 github.com/spf13/afero v1.15.0 h1:b/YBCLWAJdFWJTN9cLhiXXcD7mzKn9Dm86dNnfyQw1I=
