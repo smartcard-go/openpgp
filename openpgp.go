@@ -3,8 +3,8 @@
 //
 // It works with any compliant OpenPGP smart card (such as Nitrokey, Gnuk,
 // SmartPGP, JavaCard OpenPGP applets, and YubiKey). Vendor-specific extensions
-// (such as YubiKey touch policies and hardware attestation) belong in
-// vendor-specific extension packages like github.com/smartcard-go/yubikey/openpgp.
+// (such as touch policies and hardware attestation) belong in separate
+// vendor-specific extension packages.
 package openpgp
 
 import (

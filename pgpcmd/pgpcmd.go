@@ -1,7 +1,7 @@
 // Package pgpcmd provides vendor-neutral Cobra subcommands for any standard
 // OpenPGP Smart Card 3.4 over PC/SC CCID or NFC.
 //
-// Both the standalone openpgp CLI and vendor-specific CLIs (such as yubikey openpgp)
+// Both the standalone openpgp CLI and vendor-specific wrapper CLIs
 // mount [Commands] with their own transport selection, prompting, and optional
 // [Hooks.ExtraInfoRows] extensions.
 package pgpcmd
@@ -119,7 +119,7 @@ func Commands(h Hooks) []*cobra.Command {
 }
 
 // Examples returns CLI usage examples keyed by subcommand path relative to
-// keyPrefix ("" for standalone openpgp or "openpgp" under yubikey).
+// keyPrefix ("" for standalone openpgp or "openpgp" when nested under a parent CLI).
 func Examples(keyPrefix, bin string) map[string]string {
 	k := func(sub string) string {
 		if keyPrefix == "" {

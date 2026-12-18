@@ -2,7 +2,7 @@
 
 Pure-Go (`CGO_ENABLED=0`) OpenPGP Smart Card 3.4 SDK (`D2 76 00 01 24 01`), virtual card emulator (`openpgptest`), and CLI (`cmd/openpgp`) built on [`github.com/smartcard-go/iso7816`](https://github.com/smartcard-go/iso7816) and [`github.com/smartcard-go/pcsc`](https://github.com/smartcard-go/pcsc).
 
-Works with **any** compliant OpenPGP smart card (Nitrokey, Gnuk, SmartPGP, JavaCard OpenPGP, YubiKey, etc.). For YubiKey-specific extensions (hardware attestation, UIF touch policies, SCP03/SCP11), see [`github.com/smartcard-go/yubikey/openpgp`](https://github.com/smartcard-go/yubikey).
+Works with **any** compliant OpenPGP smart card (Nitrokey, Gnuk, SmartPGP, JavaCard OpenPGP, YubiKey, etc.).
 
 ## Packages
 
