@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/ProtonMail/go-crypto v1.5.2
-	github.com/smartcard-go/clikit v0.1.0
+	github.com/smartcard-go/clikit v0.1.2
 	github.com/smartcard-go/iso7816 v0.1.0
 	github.com/smartcard-go/pcsc v0.1.0
 	github.com/spf13/cobra v1.10.2
